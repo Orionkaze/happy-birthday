@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Birthday, Muskan 🌸</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800;900&family=Dancing+Script:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --lavender: #c9b8e8;
+      --blush: #f7c5d0;
+      --peach: #fddcb5;
+      --soft-white: rgba(255,255,255,0.85);
+      --glass-bg: rgba(255,255,255,0.18);
+      --glass-border: rgba(255,255,255,0.45);
+      --text-dark: #4a3860;
+      --text-mid: #7a5c8a;
+      --text-light: #b59acc;
+      --accent: #d97bb6;
+      --accent2: #9b72cf;
+      --btn-glow: rgba(217,123,182,0.45);
+    }
+
+    html, body {
+      width: 100%; height: 100%;
+      overflow: hidden;
+      font-family: 'Nunito', sans-serif;
+      color: var(--text-dark);
+    }
+
+    /* ─── ANIMATED BACKGROUND ─────────────────────── */
+    #bg {
+      position: fixed; inset: 0; z-index: 0;
+      background: linear-gradient(135deg, #e8d5f5 0%, #f7c5d0 35%, #fddcb5 70%, #d4e8f7 100%);
+      background-size: 400% 400%;
+      animation: bgShift 14s ease infinite;
+    }
+    @keyframes bgShift {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Center radial glow */
+    #bg::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(255,255,255,0.38) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* ─── CANVAS FOR SPARKLES / STARS ────────────── */
+    #bgCanvas {
+      position: fixed; inset: 0; z-index: 1;
+      pointer-events: none;
+    }
+
+    /* ─── FLOATING BLOBS ──────────────────────────── */
+    .blob {
+      position: fixed; border-radius: 50%;
+      filter: blur(60px); opacity: 0.35;
+      animation: blobFloat linear infinite;
+      pointer-events: none; z-index: 1;
+    }
+    @keyframes blobFloat {
+      0%   { transform: translateY(0) scale(1); }
+      50%  { transform: translateY(-30px) scale(1.05); }
+      100% { transform: translateY(0) scale(1); }
+    }
+
+    /* ─── CURSOR SPARKLE ──────────────────────────── */
+    .cursor-sparkle {
+      position: fixed; pointer-events: none; z-index: 9999;
+      width: 8px; height: 8px; border-radius: 50%;
+      background: radial-gradient(circle, #fff 0%, var(--accent) 60%, transparent 100%);
+      transform: translate(-50%, -50%);
+      animation: sparkFade 0.7s ease-out forwards;
+    }
+    @keyframes sparkFade {
+      0%   { opacity: 1; transform: translate(-50%,-50%) scale(1); }
+      100% { opacity: 0; transform: translate(-50%,-50%) scale(0); }
+    }
+
+    /* ─── CLOUDS ──────────────────────────────────── */
+    .cloud {
+      position: fixed; top: -20px; z-index: 2;
+      opacity: 0.18; pointer-events: none;
+      animation: cloudDrift linear infinite;
+    }
+    .cloud svg { fill: white; }
+    @keyframes cloudDrift {
+      0%   { transform: translateX(-250px); }
+      100% { transform: translateX(calc(100vw + 250px)); }
+    }
+
+    /* ─── PAGE SYSTEM ─────────────────────────────── */
+    #app {
+      position: fixed; inset: 0; z-index: 10;
+      display: flex; align-items: center; justify-content: center;
+      padding: 16px;
+      overflow: hidden;
+    }
+
+    .page {
+      display: none;
+      width: 100%; max-width: 540px;
+      animation: pageIn 0.65s cubic-bezier(0.22,1,0.36,1) both;
+    }
+    .page.active { display: block; }
+
+    @keyframes pageIn {
+      from { opacity: 0; transform: translateY(28px) scale(0.97); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes pageOut {
+      from { opacity: 1; transform: translateY(0) scale(1); }
+      to   { opacity: 0; transform: translateY(-20px) scale(0.97); }
+    }
+    .page.leaving {
+      display: block;
+      animation: pageOut 0.35s ease forwards;
+    }
+
+    /* ─── GLASS CARD ──────────────────────────────── */
+    .card {
+      background: var(--glass-bg);
+      border: 1.5px solid var(--glass-border);
+      border-radius: 28px;
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      padding: 38px 36px 32px;
+      box-shadow:
+        0 8px 40px rgba(180,120,200,0.18),
+        0 2px 12px rgba(255,255,255,0.22) inset,
+        0 0 0 1px rgba(255,255,255,0.12);
+      position: relative;
+      overflow: hidden;
+    }
+    .card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.7), transparent);
+    }
+
+    /* subtle glow border on card */
+    .card-glow {
+      box-shadow:
+        0 8px 40px rgba(180,120,200,0.25),
+        0 0 0 2px rgba(217,123,182,0.22),
+        0 2px 12px rgba(255,255,255,0.22) inset;
+    }
+
+    /* ─── TYPOGRAPHY ──────────────────────────────── */
+    .page-emoji {
+      font-size: 2.8rem; margin-bottom: 10px; display: block;
+      animation: emojiBounce 2s ease-in-out infinite;
+    }
+    @keyframes emojiBounce {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(-6px); }
+    }
+
+    h1 {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(2rem, 7vw, 2.9rem);
+      font-weight: 700;
+      line-height: 1.15;
+      background: linear-gradient(135deg, #9b72cf, #d97bb6, #e8a87c);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: clamp(1.25rem, 4.5vw, 1.6rem);
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+
+    p, .body-text {
+      font-size: clamp(0.87rem, 3vw, 1rem);
+      color: var(--text-mid);
+      line-height: 1.7;
+      font-weight: 500;
+    }
+
+    .label-small {
+      font-size: 0.78rem;
+      color: var(--text-light);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* ─── BUTTONS ─────────────────────────────────── */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 13px 30px;
+      border-radius: 50px;
+      border: none; cursor: pointer;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.95rem; font-weight: 700;
+      letter-spacing: 0.02em;
+      transition: all 0.22s cubic-bezier(0.22,1,0.36,1);
+      position: relative; overflow: hidden;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btn::after {
+      content: '';
+      position: absolute; inset: 0;
+      border-radius: 50px;
+      background: rgba(255,255,255,0);
+      transition: background 0.2s;
+    }
+    .btn:hover::after { background: rgba(255,255,255,0.15); }
+    .btn:active { transform: scale(0.95); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #c479b4, #9b72cf);
+      color: white;
+      box-shadow: 0 4px 20px var(--btn-glow);
+    }
+    .btn-primary:hover {
+      box-shadow: 0 6px 28px rgba(155,114,207,0.55);
+      transform: translateY(-2px);
+    }
+
+    .btn-soft {
+      background: rgba(255,255,255,0.55);
+      color: var(--text-dark);
+      border: 1.5px solid var(--glass-border);
+    }
+    .btn-soft:hover {
+      background: rgba(255,255,255,0.78);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--accent2);
+      border: 2px solid rgba(155,114,207,0.45);
+    }
+    .btn-outline:hover {
+      background: rgba(155,114,207,0.1);
+      border-color: var(--accent2);
+      transform: translateY(-2px);
+    }
+
+    .btn-block { width: 100%; display: flex; }
+
+    /* ─── GRID / CHOICE BUTTONS ───────────────────── */
+    .choice-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .choice-btn {
+      padding: 14px 12px;
+      border-radius: 18px;
+      border: 2px solid var(--glass-border);
+      background: rgba(255,255,255,0.35);
+      cursor: pointer;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      transition: all 0.22s cubic-bezier(0.22,1,0.36,1);
+      text-align: center;
+      line-height: 1.4;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .choice-btn .choice-emoji { font-size: 1.5rem; display: block; margin-bottom: 5px; }
+    .choice-btn:hover, .choice-btn.selected {
+      background: rgba(217,123,182,0.22);
+      border-color: var(--accent);
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 6px 20px rgba(217,123,182,0.25);
+    }
+
+    /* ─── PROGRESS BAR ────────────────────────────── */
+    .progress-bar-wrap {
+      width: 100%; height: 5px;
+      background: rgba(255,255,255,0.3);
+      border-radius: 10px;
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #c479b4, #9b72cf);
+      border-radius: 10px;
+      transition: width 0.6s cubic-bezier(0.22,1,0.36,1);
+    }
+
+    /* ─── DIVIDER ─────────────────────────────────── */
+    .divider {
+      width: 50px; height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      border-radius: 10px;
+      margin: 12px 0 16px;
+    }
+
+    /* ─── RESULT BOX ──────────────────────────────── */
+    .result-box {
+      background: rgba(255,255,255,0.4);
+      border: 1.5px solid rgba(255,255,255,0.6);
+      border-radius: 18px;
+      padding: 18px 20px;
+      margin: 14px 0;
+      font-size: 0.95rem;
+      color: var(--text-dark);
+      font-weight: 600;
+      line-height: 1.6;
+      min-height: 70px;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center;
+      animation: popIn 0.4s cubic-bezier(0.22,1,0.36,1);
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    /* ─── MUSIC TOGGLE ────────────────────────────── */
+    #musicBtn {
+      position: fixed; top: 16px; right: 16px; z-index: 200;
+      width: 46px; height: 46px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.55);
+      border: 1.5px solid var(--glass-border);
+      backdrop-filter: blur(12px);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; font-size: 1.2rem;
+      box-shadow: 0 4px 16px rgba(180,120,200,0.2);
+      transition: all 0.2s;
+    }
+    #musicBtn:hover { transform: scale(1.12); background: rgba(255,255,255,0.75); }
+
+    /* ─── CONFETTI ────────────────────────────────── */
+    .confetti-piece {
+      position: fixed; z-index: 500;
+      width: 9px; height: 9px;
+      border-radius: 2px;
+      pointer-events: none;
+      animation: confettiFall linear forwards;
+    }
+    @keyframes confettiFall {
+      0%   { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+    }
+
+    /* ─── GAME: TAP THE SMILE ─────────────────────── */
+    #gameArea {
+      position: relative;
+      width: 100%; height: 180px;
+      background: rgba(255,255,255,0.22);
+      border-radius: 20px;
+      border: 1.5px solid var(--glass-border);
+      overflow: hidden;
+      cursor: pointer;
+      margin: 12px 0;
+    }
+    .smile-dot {
+      position: absolute;
+      font-size: 1.8rem;
+      cursor: pointer;
+      animation: dotPop 0.25s cubic-bezier(0.22,1,0.36,1);
+      transition: transform 0.15s;
+      user-select: none;
+    }
+    .smile-dot:hover { transform: scale(1.3); }
+    @keyframes dotPop {
+      from { transform: scale(0); opacity: 0; }
+      to   { transform: scale(1); opacity: 1; }
+    }
+
+    /* ─── MYSTERY BOX ─────────────────────────────── */
+    .mystery-box-wrap {
+      display: flex; align-items: center; justify-content: center;
+      margin: 16px 0;
+    }
+    .mystery-box {
+      width: 110px; height: 110px;
+      background: linear-gradient(135deg, rgba(217,123,182,0.35), rgba(155,114,207,0.35));
+      border: 2px solid var(--glass-border);
+      border-radius: 22px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3rem;
+      cursor: pointer;
+      transition: all 0.35s cubic-bezier(0.22,1,0.36,1);
+      box-shadow: 0 4px 24px rgba(180,120,200,0.18);
+      position: relative;
+    }
+    .mystery-box:hover { transform: scale(1.06) rotate(3deg); }
+    .mystery-box.opening {
+      animation: boxOpen 0.6s cubic-bezier(0.22,1,0.36,1) forwards;
+    }
+    @keyframes boxOpen {
+      0%   { transform: scale(1) rotate(0deg); }
+      30%  { transform: scale(1.15) rotate(-8deg); }
+      60%  { transform: scale(0.95) rotate(6deg); }
+      100% { transform: scale(1.08) rotate(0deg); }
+    }
+
+    /* ─── RAPID FIRE ──────────────────────────────── */
+    .rf-question {
+      font-size: clamp(1rem, 3.5vw, 1.15rem);
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 12px;
+      min-height: 54px;
+      display: flex; align-items: center;
+    }
+    .rf-btns { display: flex; gap: 10px; }
+    .rf-answer {
+      font-size: 0.82rem;
+      color: var(--text-light);
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    /* ─── FINAL PAGE ──────────────────────────────── */
+    .final-wish {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1.4rem, 5vw, 1.95rem);
+      font-weight: 600;
+      color: var(--text-dark);
+      line-height: 1.5;
+      text-align: center;
+    }
+    .final-from {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.1rem;
+      color: var(--accent);
+      margin-top: 12px;
+      text-align: right;
+      font-weight: 600;
+    }
+
+    /* ─── SCORE DISPLAY ───────────────────────────── */
+    .score-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: linear-gradient(135deg, #d97bb6, #9b72cf);
+      color: white; padding: 6px 16px;
+      border-radius: 50px; font-weight: 800; font-size: 1rem;
+      margin: 8px 0;
+      box-shadow: 0 3px 12px var(--btn-glow);
+    }
+
+    /* ─── WARM NOTE PAGE ──────────────────────────── */
+    .note-line {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px dashed rgba(180,140,200,0.22);
+    }
+    .note-line:last-child { border-bottom: none; }
+    .note-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 1px; }
+    .note-text { font-size: 0.9rem; color: var(--text-mid); font-weight: 500; line-height: 1.55; }
+
+    /* ─── VIBE RESULT ─────────────────────────────── */
+    .vibe-result {
+      text-align: center;
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.35);
+      border: 1.5px solid rgba(255,255,255,0.55);
+      margin-top: 14px;
+    }
+    .vibe-big { font-size: 3rem; margin-bottom: 8px; }
+    .vibe-title { font-size: 1.1rem; font-weight: 800; color: var(--text-dark); margin-bottom: 4px; }
+    .vibe-desc { font-size: 0.85rem; color: var(--text-mid); font-weight: 500; line-height: 1.55; }
+
+    /* ─── SCROLLABLE INNER ────────────────────────── */
+    .card-inner {
+      max-height: calc(100dvh - 80px);
+      overflow-y: auto;
+      scrollbar-width: none;
+    }
+    .card-inner::-webkit-scrollbar { display: none; }
+
+    /* ─── RESPONSIVE TWEAKS ───────────────────────── */
+    @media (max-width: 420px) {
+      .card { padding: 28px 20px 24px; border-radius: 22px; }
+      .choice-grid { grid-template-columns: 1fr 1fr; gap: 9px; }
+    }
+
+    /* ─── FACT CARD ───────────────────────────────── */
+    .fact-emoji { font-size: 2.4rem; margin-bottom: 6px; display: block; }
+    .fact-text {
+      font-size: 1rem; font-weight: 600;
+      color: var(--text-dark); line-height: 1.65;
+    }
+
+    /* ─── BOUNCE IN LETTERS ───────────────────────── */
+    .bounce-letter {
+      display: inline-block;
+      animation: letterBounce 1.6s ease-in-out infinite;
+    }
+    @keyframes letterBounce {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(-5px); }
+    }
+
+    /* ─── AUDIO VISUALIZER (subtle) ──────────────── */
+    .music-wave {
+      display: flex; gap: 3px; align-items: flex-end;
+      height: 14px;
+    }
+    .music-bar {
+      width: 3px; border-radius: 2px;
+      background: linear-gradient(to top, #d97bb6, #9b72cf);
+      animation: waveBeat 0.8s ease-in-out infinite;
+    }
+    .music-bar:nth-child(1) { animation-delay: 0s; height: 6px; }
+    .music-bar:nth-child(2) { animation-delay: 0.15s; height: 10px; }
+    .music-bar:nth-child(3) { animation-delay: 0.3s; height: 14px; }
+    .music-bar:nth-child(4) { animation-delay: 0.15s; height: 10px; }
+    .music-bar:nth-child(5) { animation-delay: 0s; height: 6px; }
+    @keyframes waveBeat {
+      0%,100% { transform: scaleY(0.5); }
+      50%      { transform: scaleY(1); }
+    }
+    .music-paused .music-bar { animation-play-state: paused; }
+  </style>
+</head>
+<body>
+
+<!-- ─── BACKGROUND ─────────────────────────────── -->
+<div id="bg"></div>
+<canvas id="bgCanvas"></canvas>
+
+<!-- floating blobs -->
+<div class="blob" style="width:340px;height:340px;background:#e8c6f7;top:-60px;left:-80px;animation-duration:9s;"></div>
+<div class="blob" style="width:260px;height:260px;background:#fddcb5;bottom:-40px;right:-60px;animation-duration:12s;animation-delay:-4s;"></div>
+<div class="blob" style="width:200px;height:200px;background:#f7c5d0;bottom:20%;left:5%;animation-duration:10s;animation-delay:-2s;"></div>
+<div class="blob" style="width:180px;height:180px;background:#c9e8f7;top:30%;right:5%;animation-duration:11s;animation-delay:-6s;"></div>
+
+<!-- clouds -->
+<div class="cloud" style="animation-duration:28s;animation-delay:0s;">
+  <svg width="180" height="60" viewBox="0 0 180 60"><ellipse cx="90" cy="45" rx="90" ry="20"/><ellipse cx="60" cy="38" rx="45" ry="22"/><ellipse cx="120" cy="36" rx="38" ry="20"/><ellipse cx="90" cy="30" rx="35" ry="22"/></svg>
+</div>
+<div class="cloud" style="animation-duration:36s;animation-delay:-14s;top:10px;">
+  <svg width="130" height="48" viewBox="0 0 130 48"><ellipse cx="65" cy="35" rx="65" ry="16"/><ellipse cx="42" cy="28" rx="33" ry="18"/><ellipse cx="88" cy="27" rx="28" ry="17"/><ellipse cx="65" cy="22" rx="26" ry="18"/></svg>
+</div>
+
+<!-- ─── MUSIC BUTTON ───────────────────────────── -->
+<button id="musicBtn" title="Toggle music" aria-label="Toggle music">
+  <div id="musicIcon">🎵</div>
+</button>
+
+<!-- hidden audio -->
+<audio id="bgMusic" loop preload="auto">
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-9.mp3" type="audio/mpeg"/>
+</audio>
+
+<!-- ─── APP CONTAINER ──────────────────────────── -->
+<div id="app">
+
+  <!-- PAGE 1: WELCOME -->
+  <div class="page active" id="page-1">
+    <div class="card card-glow">
+      <div class="card-inner">
+        <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:10%"></div></div>
+        <span class="page-emoji">🌸</span>
+        <h1>Hey, Muskan!</h1>
+        <div class="divider"></div>
+        <p>Someone made you a little birthday corner on the internet —<br/>just for you, just for today. ✨</p>
+        <p style="margin-top:10px;">It's going to be fun, I promise.<br/>Ready to step in?</p>
+        <div style="margin-top:26px;">
+          <button class="btn btn-primary btn-block" onclick="goTo(2)">
+            🎀 Let's go, Muskan!
+          </button>
+        </div>
+        <p class="label-small" style="text-align:center;margin-top:14px;">10 little moments just for you</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 2: CONFIDENCE CHECK -->
+  <div class="page" id="page-2">
+    <div class="card card-glow">
+      <div class="card-inner">
+        <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:20%"></div></div>
+        <span class="page-emoji">🌟</span>
+        <h2>Quick confidence check —</h2>
+        <div class="divider"></div>
+        <p>Before we go further, we need to verify something important.</p>
+        <p style="margin-top:10px;font-weight:700;color:var(--text-dark);">Are you aware of how absolutely amazing you are?</p>
+
+        <div class="choice-grid" style="margin-top:18px;">
+          <div class="choice-btn" onclick="confCheck('yes')">
+            <span class="choice-emoji">😌</span>
+            Yes, obviously
+          </div>
+          <div class="choice-btn" onclick="confCheck('kinda')">
+            <span class="choice-emoji">🤔</span>
+            Kind of?
+          </div>
+          <div class="choice-btn" onclick="confCheck('no')">
+            <span class="choice-emoji">🙈</span>
+            Not really...
+          </div>
+          <div class="choice-btn" onclick="confCheck('surprise')">
+            <span class="choice-emoji">😮</span>
+            Wait, am I?
+          </div>
+        </div>
+
+        <div id="conf-result" class="result-box" style="display:none;"></div>
+
+        <div style="margin-top:18px;">
+          <button class="btn btn-primary btn-block" id="conf-next" style="display:none;" onclick="goTo(3)">
+            Next ✨
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 3: FACT GENERATOR -->
+  <div class="page" id="page-3">
+    <div class="card card-glow">
+      <div class="card-inner">
+        <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:30%"></div></div>
+        <span class="page-emoji">💌</span>
+        <h2>Muskan Fact Generator</h2>
+        <div class="divider"></div>
+        <p>Tap the button to generate a certified Muskan fact.</p>
+        <p class="label-small" style="margin-top:4px;">(All facts are 100% true, obviously.)</p>
+
+        <div class="result-box" id="fact-box" style="margin-top:16px;">
+          <span style="color:var(--text-light);">Hit generate to reveal ✨</span>
+        </div>
+
+        <div style="margin-top:14px;display:flex;gap:10px;">
+          <button class="btn btn-primary" style="flex:1;" onclick="generateFact()">
+            ✨ Generate Fact
+          </button>
+          <button class="btn btn-soft" onclick="goTo(4)">
+            Next →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 4: TAP THE SMILE GAME -->
+  <div class="page" id="page-4">
+    <div class="card card-glow">
+      <div class="card-inner">
+        <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:40%"></div></div>
+        <span class="page-emoji">🫧</span>
+        <h2>Tap the Smiles!</h2>
+        <div class="divider"></div>
+        <p>Tap as many 🌸 as you can in <strong id="timer-display">15</strong> seconds!</p>
+
+        <div id="gameArea" onclick="handleGameAreaClick(event)"></div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;">
+          <div class="score-badge">🌸 <span id="game-score">0</span> taps</div>
+          <div id="game-state-btns">
+            <button class="btn btn-primary" onclick="startGame()">▶ Start</button>
+          </div>
+        </div>
+
+        <div id="game-result" style="display:none;margin-top:12px;" class="result-box"></div>
+        <div id="game-next-btn" style="display:none;margin-top:12px;">
+          <button class="btn btn-primary btn-block" onclick="goTo(5)">Next ✨</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 5: CHOOSE TODAY'S VIBE -->
+  <div class="page" id="page-5">
+    <div class="card card-glow">
+      <div class="card-inner">
+        <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:50%"></div></div>
+        <span class="page-emoji">🌈</span>
+        <h2>What's Muskan's vibe today?</h2>
+        <div class="divider"></div>
+        <p>Pick the one that feels right —</p>
+
+        <div class="choice-grid" style="margin-top:14px;">
+          <div class="choice-btn" onclick="pickVibe(this,'Cozy & Dreamy','🧸','Soft blanket energy. Probably smells like chai. Warm, unbothered, and quietly magical.')">
+            <span class="choice-emoji">🧸</span>
+            Cozy & Dreamy
+          </div>
+          <div class="choice-btn" onclick="pickVibe(this,'Glowing & Radiant','✨','Main character lighting. You walk in and the vibe shifts. Low-key iconic today.')">
+            <span class="choice-emoji">✨</span>
+            Glowing & Radiant
+          </div>
+          <div class="choice-btn" onclick="pickVibe(this,'Silly & Playful','🎈','Laughing at things that don't make sense. Good chaos energy. Exactly what birthdays need.')">
+            <span class="choice-emoji">🎈</span>
+            Silly & Playful
+          </div>
+          <div class="choice-btn" onclick="pickVibe(this,'Calm & Grateful','🌿','Soft smiles. Deep breaths. Just happy to be here, today, in this chapter.')">
+            <span class="choice-emoji">🌿</span>
+            Calm & Grateful
+          </div>
+        </div>
+
+        <div id="vibe-result-box" style="display:none;"></div>
+
+        <div style="margin-top:16px;">
+          <button class="btn btn-primary btn-block" id="vibe-next" style="display:none;" onclick="goTo(6)">That's the vibe! ✨</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 6: CHOOSE SUPERPOWER -->
+  <div class="page" id="page-6">
+    <div class="card card-glow">
+      <div class="card-inner">
+        <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:60%"></div></div>
+        <span class="page-emoji">🦋</span>
+        <h2>If you got a superpower today —</h2>
+        <div class="divider"></div>
+        <p>Birthday perks. Pick one, you deserve it.</p>
+
+        <div class="choice-grid" style="margin-top:14px;">
+          <div class="choice-btn" onclick="pickPower(this,'Telepathy 🧠','You'd finally know what people actually mean when they say they're \'fine\'. Honestly... iconic power.')">
+            <span class="choice-emoji">🧠</span>
+            Telepathy
+          </div>
+          <div class="choice-btn" onclick="pickPower(this,'Time Travel ⏳','Go back to good memories OR skip to the part where everything works out. Both valid.')">
+            <span class="choice-emoji">⏳</span>
+            Time Travel
+          </div>
+          <div class="choice-btn" onclick="pickPower(this,'Instant Skill ⚡','Learn anything in seconds. Guitar? Done. 3 languages? Easy. Art? Obviously.')">
+            <span class="choice-emoji">⚡</span>
+            Instant Skill
+          </div>
+          <div class="choice-btn" onclick="pickPower(this,'Mood Control 🎨','Set the energy in any room. Walk in, and suddenly everyone\'s having the best time.')">
+            <span class="choice-emoji">🎨</span>
+            Mood Control
+          </div>
+        </div>
+
+        <div id="power-result-box" style="display:none;" class="result-box"></div>
+
+        <div style="margin-top:16px;">
+          <button class="btn btn-primary btn-block" id="power-next" style="display:none;" onclick="goTo(7)">Nice choice! ✨</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 7: RAPID FIRE -->
+  <div class="page" id="page-7">
+    <div class="card card-glow">
+      <div class="card-inner">
+        <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:70%"></div></div>
+        <span class="page-emoji">⚡</span>
+        <h2>Rapid Fire!</h2>
+        <div class="divider"></div>
+        <p style="margin-bottom:14px;">No thinking. First instinct only. Go! 🚀</p>
+
+        <div id="rf-container">
+          <div class="rf-question" id="rf-q"></div>
+          <div class="rf-btns">
+            <button class="btn btn-soft" style="flex:1;" onclick="rfAnswer('A')">A</button>
+            <button class="btn btn-soft" style="flex:1;" onclick="rfAnswer('B')">B</button>
+          </div>
+          <div id="rf-opts" style="display:flex;gap:8px;margin-top:8px;font-size:0.82rem;color:var(--text-mid);"></div>
+        </div>
+
+        <div id="rf-done" style="display:none;" class="result-box">
+          <div>
+            <div style="font-size:1.5rem;margin-bottom:6px;">🎉</div>
+            <div style="font-weight:700;color:var(--text-dark);">You survived rapid fire!</div>
+            <div style="font-size:0.85rem;color:var(--text-mid);margin-top:4px;">Quick thinker and decisive — noted. 😌</div>
+          </div>
+        </div>
+
+        <div id="rf-next" style="display:none;margin-top:12px;">
+          <button class="btn btn-primary btn-block" onclick="goTo(8)">Next ✨</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 8: MYSTERY BOX -->
+  <div class="page" id="page-8">
+    <div class="card card-glow">
+      <div class="card-inner">
+        <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:80%"></div></div>
+        <span class="page-emoji">🎁</span>
+        <h2>Mystery Box!</h2>
+        <div class="divider"></div>
+        <p>There's something waiting inside. One tap to reveal. 👇</p>
+
+        <div class="mystery-box-wrap">
+          <div class="mystery-box" id="mysteryBox" onclick="openMystery()">🎁</div>
+        </div>
+
+        <div id="mystery-result" style="display:none;" class="result-box"></div>
+
+        <div style="margin-top:16px;">
+          <button class="btn btn-primary btn-block" id="mystery-next" style="display:none;" onclick="goTo(9)">
+            Aw, thanks 🥹 — Next!
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 9: SMALL WARM NOTE -->
+  <div class="page" id="page-9">
+    <div class="card card-glow">
+      <div class="card-inner">
+        <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:90%"></div></div>
+        <span class="page-emoji">🌷</span>
+        <h2>A few small things —</h2>
+        <div class="divider"></div>
+        <p style="margin-bottom:14px;">Just some things worth saying today.</p>
+
+        <div class="note-line">
+          <span class="note-icon">🌸</span>
+          <span class="note-text">The way you carry yourself — there's something genuinely warm about it. Don't lose that.</span>
+        </div>
+        <div class="note-line">
+          <span class="note-icon">✨</span>
+          <span class="note-text">You're allowed to celebrate yourself, loudly and without guilt. Today especially.</span>
+        </div>
+        <div class="note-line">
+          <span class="note-icon">🌿</span>
+          <span class="note-text">This year has your name on it. It's going to be a good one, Muskan.</span>
+        </div>
+        <div class="note-line">
+          <span class="note-icon">💫</span>
+          <span class="note-text">Someone thought of you today — and smiled while making this. Just so you know.</span>
+        </div>
+        <div class="note-line">
+          <span class="note-icon">🎂</span>
+          <span class="note-text">Your birthday matters. You matter. Hope today gives you something to remember.</span>
+        </div>
+
+        <div style="margin-top:20px;">
+          <button class="btn btn-primary btn-block" onclick="goTo(10)">Last one 🎊</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 10: FINAL BIRTHDAY WISH -->
+  <div class="page" id="page-10">
+    <div class="card card-glow">
+      <div class="card-inner" style="text-align:center;">
+        <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:100%"></div></div>
+        <span class="page-emoji" style="font-size:3.5rem;">🎂</span>
+        <h1>Happy Birthday,<br/>Muskan! 🌸</h1>
+        <div class="divider" style="margin:14px auto;"></div>
+
+        <div class="final-wish">
+          "May this year be full of<br/>
+          soft mornings, good music,<br/>
+          and moments that make you<br/>
+          genuinely, quietly happy."
+        </div>
+
+        <div class="final-from">— made with warmth, just for you 🌷</div>
+
+        <div style="margin:20px 0 8px;">
+          <button class="btn btn-primary" onclick="triggerConfetti()" style="margin-right:8px;">
+            🎉 Pop Confetti!
+          </button>
+          <button class="btn btn-soft" onclick="goTo(1)">
+            ↩ Start over
+          </button>
+        </div>
+
+        <p class="label-small" style="margin-top:12px;">
+          This little corner of the internet was made only for you. 🌸
+        </p>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /app -->
+
+<script>
+/* ================================================================
+   BACKGROUND CANVAS — Stars & Sparkles
+   ================================================================ */
+(function() {
+  const canvas = document.getElementById('bgCanvas');
+  const ctx    = canvas.getContext('2d');
+  let W, H, stars = [], bokeh = [];
+
+  function resize() {
+    W = canvas.width  = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+    initParticles();
+  }
+
+  function initParticles() {
+    stars = Array.from({length: 55}, () => ({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      r: Math.random() * 1.8 + 0.4,
+      alpha: Math.random() * 0.5 + 0.1,
+      speed: Math.random() * 0.004 + 0.002,
+      phase: Math.random() * Math.PI * 2,
+      color: ['#d4b8f0','#f7c5d0','#fde8c8','#c9e8f7'][Math.floor(Math.random()*4)]
+    }));
+    bokeh = Array.from({length: 14}, () => ({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      r: Math.random() * 28 + 12,
+      alpha: Math.random() * 0.08 + 0.03,
+      speed: Math.random() * 0.003 + 0.001,
+      phase: Math.random() * Math.PI * 2,
+      color: ['#c479b4','#9b72cf','#f7c5d0','#fddcb5'][Math.floor(Math.random()*4)]
+    }));
+  }
+
+  let t = 0;
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    t += 0.012;
+
+    // bokeh circles
+    bokeh.forEach(b => {
+      const a = b.alpha * (0.7 + 0.3 * Math.sin(t * b.speed * 50 + b.phase));
+      ctx.beginPath();
+      ctx.arc(b.x, b.y + Math.sin(t * b.speed * 40 + b.phase) * 18, b.r, 0, Math.PI*2);
+      ctx.fillStyle = b.color + Math.round(a * 255).toString(16).padStart(2,'0');
+      ctx.fill();
+    });
+
+    // twinkling stars
+    stars.forEach(s => {
+      const a = s.alpha * (0.5 + 0.5 * Math.sin(t * s.speed * 60 + s.phase));
+      ctx.save();
+      ctx.globalAlpha = a;
+      ctx.fillStyle   = s.color;
+      ctx.beginPath();
+      // 4-point star shape
+      const x = s.x, y = s.y + Math.sin(t * s.speed * 30 + s.phase) * 5;
+      const r = s.r;
+      ctx.moveTo(x, y - r * 2.5);
+      ctx.lineTo(x + r * 0.5, y - r * 0.5);
+      ctx.lineTo(x + r * 2.5, y);
+      ctx.lineTo(x + r * 0.5, y + r * 0.5);
+      ctx.lineTo(x, y + r * 2.5);
+      ctx.lineTo(x - r * 0.5, y + r * 0.5);
+      ctx.lineTo(x - r * 2.5, y);
+      ctx.lineTo(x - r * 0.5, y - r * 0.5);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    });
+
+    requestAnimationFrame(draw);
+  }
+
+  window.addEventListener('resize', resize);
+  resize();
+  draw();
+})();
+
+/* ================================================================
+   CURSOR SPARKLE TRAIL
+   ================================================================ */
+let lastSparkTime = 0;
+document.addEventListener('mousemove', e => {
+  const now = Date.now();
+  if (now - lastSparkTime < 55) return;
+  lastSparkTime = now;
+  const el = document.createElement('div');
+  el.className = 'cursor-sparkle';
+  el.style.left = e.clientX + 'px';
+  el.style.top  = e.clientY + 'px';
+  el.style.width = el.style.height = (Math.random() * 6 + 5) + 'px';
+  const colors = ['#d97bb6','#9b72cf','#f7c5d0','#fddcb5','#c479b4'];
+  el.style.background = `radial-gradient(circle, #fff 0%, ${colors[Math.floor(Math.random()*colors.length)]} 70%, transparent 100%)`;
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 700);
+});
+
+// Touch trail too
+document.addEventListener('touchmove', e => {
+  const t = e.touches[0];
+  const el = document.createElement('div');
+  el.className = 'cursor-sparkle';
+  el.style.left = t.clientX + 'px';
+  el.style.top  = t.clientY + 'px';
+  el.style.width = el.style.height = '8px';
+  el.style.background = 'radial-gradient(circle, #fff 0%, #d97bb6 70%, transparent 100%)';
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 700);
+}, {passive:true});
+
+/* ================================================================
+   PAGE NAVIGATION
+   ================================================================ */
+let currentPage = 1;
+
+/* ================================================================
+   MUSIC
+   ================================================================ */
+const audio = document.getElementById('bgMusic');
+const musicBtn = document.getElementById('musicBtn');
+let musicPlaying = false;
+let audioUnlocked = false;
+
+function unlockAudio() {
+  if (audioUnlocked) return;
+  audioUnlocked = true;
+  audio.volume = 0.42;
+  audio.play().then(() => {
+    musicPlaying = true;
+    updateMusicBtn();
+  }).catch(() => {});
+  document.removeEventListener('click', unlockAudio);
+  document.removeEventListener('touchstart', unlockAudio);
+}
+document.addEventListener('click', unlockAudio);
+document.addEventListener('touchstart', unlockAudio, {passive:true});
+
+musicBtn.addEventListener('click', e => {
+  e.stopPropagation();
+  if (!audioUnlocked) { unlockAudio(); return; }
+  if (musicPlaying) {
+    audio.pause(); musicPlaying = false;
+  } else {
+    audio.play(); musicPlaying = true;
+  }
+  updateMusicBtn();
+});
+
+function updateMusicBtn() {
+  const icon = document.getElementById('musicIcon');
+  if (musicPlaying) {
+    icon.innerHTML = `<div class="music-wave"><div class="music-bar"></div><div class="music-bar"></div><div class="music-bar"></div><div class="music-bar"></div><div class="music-bar"></div></div>`;
+  } else {
+    icon.innerHTML = '🎵';
+    icon.querySelector && icon.querySelectorAll && true; // no-op
+  }
+}
+
+/* ================================================================
+   CLICK SOUND
+   ================================================================ */
+let audioCtx = null;
+function playClick() {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.frequency.value = 880;
+    osc.type = 'sine';
+    gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.18);
+    osc.start(); osc.stop(audioCtx.currentTime + 0.18);
+  } catch(e){}
+}
+
+/* ================================================================
+   PAGE 2 — CONFIDENCE CHECK
+   ================================================================ */
+const confResponses = {
+  yes:      "That's the energy. 😌 Glad we're on the same page. You absolutely are.",
+  kinda:    "More than kind of, Muskan. A lot more. Trust that today, okay? 🌸",
+  no:       "Well — allow this site to formally notify you. You are. Genuinely. ✨",
+  surprise: "Wait — YES! Surprise! You've been amazing this whole time. Welcome to the knowledge. 🎉"
+};
+function confCheck(type) {
+  document.querySelectorAll('#page-2 .choice-btn').forEach(b => b.classList.remove('selected'));
+  event.target.closest('.choice-btn').classList.add('selected');
+  playClick();
+  const box = document.getElementById('conf-result');
+  box.textContent = confResponses[type];
+  box.style.display = 'flex';
+  document.getElementById('conf-next').style.display = 'flex';
+}
+
+/* ================================================================
+   PAGE 3 — FACT GENERATOR
+   ================================================================ */
+const facts = [
+  { e:'🌸', t:'Muskan literally means "smile" — so by default, you\'re just a walking reason to feel good.' },
+  { e:'✨', t:'Scientists have confirmed* that Muskan has an inexplicably good energy. (*okay, it\'s obvious, not a study.)' },
+  { e:'🧠', t:'Did you know? Muskan uses approximately 100% more charm than the average person. Statistically concerning (in the best way).' },
+  { e:'🌿', t:'On this day, the world quietly became a little better. No one announced it. But it did.' },
+  { e:'💫', t:'Muskan\'s laugh is scientifically categorized under "things that just make the room better." Peer-reviewed.' },
+  { e:'🎀', t:'Fun fact: The word "amazing" was first used to describe someone exactly like Muskan. Probably.' },
+  { e:'🌙', t:'Muskan has a rare superpower: making ordinary moments feel somehow memorable. Use it wisely.' },
+  { e:'🎵', t:'Even playlists feel better when Muskan is nearby. Verified by at least one biased source.' },
+];
+let lastFact = -1;
+function generateFact() {
+  playClick();
+  let idx;
+  do { idx = Math.floor(Math.random() * facts.length); } while (idx === lastFact);
+  lastFact = idx;
+  const f = facts[idx];
+  const box = document.getElementById('fact-box');
+  box.innerHTML = `<div><span class="fact-emoji">${f.e}</span><span class="fact-text">${f.t}</span></div>`;
+}
+
+/* ================================================================
+   PAGE 4 — TAP THE SMILE GAME
+   ================================================================ */
+let gameScore = 0, gameActive = false, gameTimer = null, gameSpawner = null;
+let timeLeft = 15;
+
+const smileEmojis = ['🌸','✨','🌷','💫','🎀','🌼','🍀'];
+
+function startGame() {
+  gameScore = 0; timeLeft = 15; gameActive = true;
+  document.getElementById('game-score').textContent = '0';
+  document.getElementById('timer-display').textContent = '15';
+  document.getElementById('game-result').style.display = 'none';
+  document.getElementById('game-next-btn').style.display = 'none';
+  document.getElementById('gameArea').innerHTML = '';
+  document.getElementById('game-state-btns').innerHTML = '';
+  playClick();
+
+  gameTimer = setInterval(() => {
+    timeLeft--;
+    document.getElementById('timer-display').textContent = timeLeft;
+    if (timeLeft <= 0) endGame();
+  }, 1000);
+
+  function spawnDot() {
+    if (!gameActive) return;
+    const area = document.getElementById('gameArea');
+    const dot = document.createElement('div');
+    dot.className = 'smile-dot';
+    dot.textContent = smileEmojis[Math.floor(Math.random() * smileEmojis.length)];
+    const maxX = area.clientWidth  - 44;
+    const maxY = area.clientHeight - 44;
+    dot.style.left = (Math.random() * maxX + 10) + 'px';
+    dot.style.top  = (Math.random() * maxY + 6) + 'px';
+    dot.addEventListener('click', e => {
+      e.stopPropagation();
+      if (!gameActive) return;
+      gameScore++;
+      document.getElementById('game-score').textContent = gameScore;
+      playClick();
+      dot.style.transform = 'scale(1.5)';
+      dot.style.opacity = '0';
+      dot.style.transition = 'all 0.18s';
+      setTimeout(() => dot.remove(), 200);
+    });
+    area.appendChild(dot);
+    setTimeout(() => { if (dot.parentNode) dot.remove(); }, 1800);
+    const nextIn = Math.max(280, 700 - gameScore * 18);
+    gameSpawner = setTimeout(spawnDot, nextIn);
+  }
+  spawnDot();
+}
+
+function handleGameAreaClick(e) {
+  if (!gameActive) return;
+  // miss — small visual feedback
+  const ripple = document.createElement('div');
+  ripple.style.cssText = `position:absolute;width:24px;height:24px;border-radius:50%;border:2px solid rgba(217,123,182,0.4);left:${e.offsetX-12}px;top:${e.offsetY-12}px;animation:rippleOut 0.4s ease forwards;pointer-events:none;`;
+  document.getElementById('gameArea').appendChild(ripple);
+  setTimeout(() => ripple.remove(), 420);
+}
+
+// inject ripple keyframe
+const styleEl = document.createElement('style');
+styleEl.textContent = '@keyframes rippleOut{from{transform:scale(0.5);opacity:0.8}to{transform:scale(2);opacity:0}}';
+document.head.appendChild(styleEl);
+
+function endGame() {
+  gameActive = false;
+  clearInterval(gameTimer);
+  clearTimeout(gameSpawner);
+  document.getElementById('gameArea').innerHTML = '';
+
+  let msg = '';
+  if (gameScore >= 25) msg = `${gameScore} taps?! 🔥 Absolutely unhinged. We love to see it.`;
+  else if (gameScore >= 15) msg = `${gameScore} taps! 🌸 That's some quick-finger birthday energy right there!`;
+  else if (gameScore >= 8)  msg = `${gameScore} taps! ✨ Not bad, not bad at all. You tried. 😌`;
+  else                       msg = `${gameScore} taps 😄 You were probably just vibing. Which is also valid.`;
+
+  const result = document.getElementById('game-result');
+  result.textContent = msg; result.style.display = 'flex';
+  document.getElementById('game-next-btn').style.display = 'block';
+  document.getElementById('game-state-btns').innerHTML = `<button class="btn btn-soft" onclick="startGame()">↩ Retry</button>`;
+}
+
+/* ================================================================
+   PAGE 5 — VIBE
+   ================================================================ */
+function pickVibe(el, title, emoji, desc) {
+  document.querySelectorAll('#page-5 .choice-btn').forEach(b => b.classList.remove('selected'));
+  el.classList.add('selected');
+  playClick();
+  const box = document.getElementById('vibe-result-box');
+  box.style.display = 'block';
+  box.innerHTML = `<div class="vibe-result"><div class="vibe-big">${emoji}</div><div class="vibe-title">${title}</div><div class="vibe-desc">${desc}</div></div>`;
+  document.getElementById('vibe-next').style.display = 'flex';
+}
+
+/* ================================================================
+   PAGE 6 — SUPERPOWER
+   ================================================================ */
+function pickPower(el, title, desc) {
+  document.querySelectorAll('#page-6 .choice-btn').forEach(b => b.classList.remove('selected'));
+  el.classList.add('selected');
+  playClick();
+  const box = document.getElementById('power-result-box');
+  box.innerHTML = `<div><strong>${title}</strong><br/><span style="font-size:0.87rem;font-weight:500;color:var(--text-mid);">${desc}</span></div>`;
+  box.style.display = 'flex';
+  document.getElementById('power-next').style.display = 'flex';
+}
+
+/* ================================================================
+   PAGE 7 — RAPID FIRE
+   ================================================================ */
+const rfQuestions = [
+  { q:'Morning person or night owl?', a:'A. Morning 🌅', b:'B. Night owl 🌙' },
+  { q:'Chai or coffee?',              a:'A. Chai ☕',      b:'B. Coffee ☕' },
+  { q:'Music or silence?',            a:'A. Music 🎵',     b:'B. Silence 🌿' },
+  { q:'Ocean or mountains?',          a:'A. Ocean 🌊',     b:'B. Mountains 🏔️' },
+  { q:'Text or call?',                a:'A. Text 💬',      b:'B. Call 📞' },
+  { q:'Planned or spontaneous?',      a:'A. Planned 📋',   b:'B. Spontaneous ⚡' },
+  { q:'Books or series?',             a:'A. Books 📚',     b:'B. Series 📺' },
+];
+let rfIndex = 0;
+const rfAnswers = [];
+
+function rfInit() {
+  rfIndex = 0; rfAnswers.length = 0;
+  showRfQuestion();
+}
+
+function showRfQuestion() {
+  if (rfIndex >= rfQuestions.length) {
+    document.getElementById('rf-container').style.display = 'none';
+    document.getElementById('rf-done').style.display = 'flex';
+    document.getElementById('rf-next').style.display = 'block';
+    return;
+  }
+  const q = rfQuestions[rfIndex];
+  document.getElementById('rf-q').textContent = `${rfIndex + 1}/${rfQuestions.length}  ${q.q}`;
+  const opts = document.getElementById('rf-opts');
+  opts.innerHTML = `<span style="flex:1;text-align:center;">${q.a}</span><span style="flex:1;text-align:center;">${q.b}</span>`;
+}
+
+function rfAnswer(choice) {
+  playClick();
+  rfAnswers.push({ q: rfQuestions[rfIndex].q, choice });
+  rfIndex++;
+  showRfQuestion();
+}
+
+/* ================================================================
+   PAGE 8 — MYSTERY BOX
+   ================================================================ */
+const mysteryItems = [
+  { e:'🌸', t:'An unlimited supply of soft moments. Consider this your birthday gift — delivered directly to your life.' },
+  { e:'✨', t:'A permanent reminder: you\'re allowed to take up space, make noise, and be exactly yourself. No adjustments needed.' },
+  { e:'🎶', t:'A song that doesn\'t exist yet — but will, someday, and somehow it\'ll remind you of today.' },
+  { e:'🍰', t:'An extra slice of birthday cake. No sharing required. Full guilt-free enjoyment.' },
+  { e:'💌', t:'A message that says: you were thought of today with genuine warmth. Keep that.' },
+  { e:'🌙', t:'One really, really good night\'s sleep — whenever you need it most. Delivered in spirit.' },
+  { e:'🎀', t:'The energy of a perfect day, bottled up. Save it for a Tuesday when you really need it.' },
+];
+let mysteryOpened = false;
+function openMystery() {
+  if (mysteryOpened) return;
+  mysteryOpened = true;
+  playClick();
+  const box = document.getElementById('mysteryBox');
+  box.classList.add('opening');
+  setTimeout(() => {
+    const item = mysteryItems[Math.floor(Math.random() * mysteryItems.length)];
+    box.textContent = item.e;
+    const result = document.getElementById('mystery-result');
+    result.innerHTML = `<div><span style="font-size:1.6rem;display:block;margin-bottom:6px;">${item.e}</span>${item.t}</div>`;
+    result.style.display = 'flex';
+    document.getElementById('mystery-next').style.display = 'flex';
+  }, 620);
+}
+
+/* ================================================================
+   CONFETTI
+   ================================================================ */
+function triggerConfetti() {
+  playClick();
+  const colors = ['#d97bb6','#9b72cf','#f7c5d0','#fddcb5','#a8d8ea','#c479b4','#ffffff','#e8c6f7'];
+  for (let i = 0; i < 90; i++) {
+    setTimeout(() => {
+      const el = document.createElement('div');
+      el.className = 'confetti-piece';
+      el.style.left   = Math.random() * 100 + 'vw';
+      el.style.top    = '-12px';
+      el.style.background = colors[Math.floor(Math.random() * colors.length)];
+      el.style.width  = (Math.random() * 8 + 6) + 'px';
+      el.style.height = (Math.random() * 8 + 6) + 'px';
+      el.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+      el.style.animationDuration = (Math.random() * 2 + 2.2) + 's';
+      el.style.animationDelay   = '0s';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 4500);
+    }, i * 22);
+  }
+}
+
+/* ================================================================
+   INIT & RESET ON LOOP-BACK
+   ================================================================ */
+window.addEventListener('DOMContentLoaded', () => {
+  rfInit();
+});
+
+// When user hits "Start Over" (goTo(1)), reset all interactive states
+const _origGoTo = window.goTo;
+function goTo(n) {
+  playClick();
+
+  // Reset page 2
+  if (n === 2) {
+    document.querySelectorAll('#page-2 .choice-btn').forEach(b => b.classList.remove('selected'));
+    document.getElementById('conf-result').style.display = 'none';
+    document.getElementById('conf-next').style.display = 'none';
+  }
+  // Reset page 3
+  if (n === 3) {
+    document.getElementById('fact-box').innerHTML = '<span style="color:var(--text-light);">Hit generate to reveal ✨</span>';
+    lastFact = -1;
+  }
+  // Reset game page
+  if (n === 4) {
+    gameActive = false;
+    clearInterval(gameTimer);
+    clearTimeout(gameSpawner);
+    gameScore = 0; timeLeft = 15;
+    document.getElementById('game-score').textContent = '0';
+    document.getElementById('timer-display').textContent = '15';
+    document.getElementById('gameArea').innerHTML = '';
+    document.getElementById('game-result').style.display = 'none';
+    document.getElementById('game-next-btn').style.display = 'none';
+    document.getElementById('game-state-btns').innerHTML = '<button class="btn btn-primary" onclick="startGame()">▶ Start</button>';
+  }
+  // Reset vibe
+  if (n === 5) {
+    document.querySelectorAll('#page-5 .choice-btn').forEach(b => b.classList.remove('selected'));
+    document.getElementById('vibe-result-box').style.display = 'none';
+    document.getElementById('vibe-next').style.display = 'none';
+  }
+  // Reset superpower
+  if (n === 6) {
+    document.querySelectorAll('#page-6 .choice-btn').forEach(b => b.classList.remove('selected'));
+    document.getElementById('power-result-box').style.display = 'none';
+    document.getElementById('power-next').style.display = 'none';
+  }
+  // Reset rapid fire
+  if (n === 7) {
+    rfInit();
+    document.getElementById('rf-container').style.display = 'block';
+    document.getElementById('rf-done').style.display = 'none';
+    document.getElementById('rf-next').style.display = 'none';
+  }
+  // Reset mystery box
+  if (n === 8) {
+    mysteryOpened = false;
+    const mb = document.getElementById('mysteryBox');
+    mb.textContent = '🎁';
+    mb.classList.remove('opening');
+    document.getElementById('mystery-result').style.display = 'none';
+    document.getElementById('mystery-next').style.display = 'none';
+  }
+
+  const curr = document.getElementById('page-' + currentPage);
+  const next = document.getElementById('page-' + n);
+  curr.classList.add('leaving');
+  setTimeout(() => {
+    curr.classList.remove('active','leaving');
+    next.classList.add('active');
+    currentPage = n;
+    if (n === 10) { triggerConfetti(); }
+  }, 340);
+}
+</script>
+</body>
+</html>
